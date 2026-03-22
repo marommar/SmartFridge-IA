@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/inventoryFragment">
+
+    <!-- Inventory -->
+    <fragment
+        android:id="@+id/inventoryFragment"
+        android:name="com.manuromero.smartfridge.ui.inventory.InventoryFragment"
+        android:label="@string/inventory_title"
+        tools:layout="@layout/fragment_inventory">
+        <action
+            android:id="@+id/action_inventory_to_addEditFood"
+            app:destination="@id/addEditFoodFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addEditFoodFragment"
+        android:name="com.manuromero.smartfridge.ui.inventory.AddEditFoodFragment"
+        android:label="@string/add_food"
+        tools:layout="@layout/fragment_add_edit_food">
+        <argument
+            android:name="alimentoId"
+            app:argType="string"
+            android:defaultValue="" />
+    </fragment>
+
+    <!-- Recipe Generator -->
+    <fragment
+        android:id="@+id/recipeGeneratorFragment"
+        android:name="com.manuromero.smartfridge.ui.recipes.RecipeGeneratorFragment"
+        android:label="@string/recipes_title"
+        tools:layout="@layout/fragment_recipe_generator">
+        <action
+            android:id="@+id/action_recipes_to_detail"
+            app:destination="@id/recipeDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/recipeDetailFragment"
+        android:name="com.manuromero.smartfridge.ui.recipes.RecipeDetailFragment"
+        android:label="@string/recipe_detail_title"
+        tools:layout="@layout/fragment_recipe_detail">
+        <argument
+            android:name="recipeIndex"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
+
+    <!-- Favorites -->
+    <fragment
+        android:id="@+id/favoritesFragment"
+        android:name="com.manuromero.smartfridge.ui.favorites.FavoritesFragment"
+        android:label="@string/favorites_title"
+        tools:layout="@layout/fragment_favorites">
+        <action
+            android:id="@+id/action_favorites_to_detail"
+            app:destination="@id/recipeDetailFragment" />
+    </fragment>
+
+    <!-- Profile -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.manuromero.smartfridge.ui.profile.ProfileFragment"
+        android:label="@string/profile_title"
+        tools:layout="@layout/fragment_profile" />
+
+</navigation>

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base application theme -->
+    <style name="Theme.SmartFridge" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorOnSecondary">@color/on_secondary</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="shapeAppearanceSmallComponent">@style/Shape.SmartFridge.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/Shape.SmartFridge.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/Shape.SmartFridge.Large</item>
+    </style>
+
+    <!-- Auth screens theme (lighter, centered) -->
+    <style name="Theme.SmartFridge.Auth" parent="Theme.SmartFridge">
+        <item name="android:statusBarColor">@color/surface</item>
+    </style>
+
+    <!-- Shape appearances -->
+    <style name="Shape.SmartFridge.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_sm</item>
+    </style>
+
+    <style name="Shape.SmartFridge.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_md</item>
+    </style>
+
+    <style name="Shape.SmartFridge.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_lg</item>
+    </style>
+
+    <!-- Button styles -->
+    <style name="Widget.SmartFridge.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="cornerRadius">@dimen/radius_xl</item>
+        <item name="backgroundTint">@color/primary</item>
+        <item name="android:textColor">@color/on_primary</item>
+        <item name="android:textSize">@dimen/text_md</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <style name="Widget.SmartFridge.Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="cornerRadius">@dimen/radius_xl</item>
+        <item name="strokeColor">@color/primary</item>
+        <item name="android:textColor">@color/primary</item>
+        <item name="android:textSize">@dimen/text_md</item>
+    </style>
+
+    <!-- Input field style -->
+    <style name="Widget.SmartFridge.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/radius_md</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_md</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_md</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_md</item>
+        <item name="boxStrokeColor">@color/input_stroke</item>
+        <item name="boxBackgroundColor">@color/input_background</item>
+        <item name="hintTextColor">@color/on_surface_secondary</item>
+    </style>
+
+    <!-- Card style -->
+    <style name="Widget.SmartFridge.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardCornerRadius">@dimen/radius_lg</item>
+        <item name="cardElevation">@dimen/elevation_sm</item>
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="contentPadding">@dimen/spacing_md</item>
+    </style>
+
+    <!-- Chip style -->
+    <style name="Widget.SmartFridge.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipCornerRadius">@dimen/radius_pill</item>
+        <item name="chipMinHeight">@dimen/chip_height</item>
+        <item name="chipBackgroundColor">@color/chip_unselected_bg</item>
+        <item name="android:textColor">@color/chip_unselected_text</item>
+        <item name="checkedIconVisible">false</item>
+    </style>
+
+    <!-- Text styles -->
+    <style name="TextAppearance.SmartFridge.Display">
+        <item name="android:textSize">@dimen/text_display</item>
+        <item name="android:textColor">@color/on_background</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+
+    <style name="TextAppearance.SmartFridge.Headline">
+        <item name="android:textSize">@dimen/text_xxl</item>
+        <item name="android:textColor">@color/on_background</item>
+        <item name="android:fontFamily">sans-serif-bold</item>
+    </style>
+
+    <style name="TextAppearance.SmartFridge.Title">
+        <item name="android:textSize">@dimen/text_xl</item>
+        <item name="android:textColor">@color/on_background</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="TextAppearance.SmartFridge.Body">
+        <item name="android:textSize">@dimen/text_md</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="TextAppearance.SmartFridge.Caption">
+        <item name="android:textSize">@dimen/text_sm</item>
+        <item name="android:textColor">@color/on_surface_secondary</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="TextAppearance.SmartFridge.Small">
+        <item name="android:textSize">@dimen/text_xs</item>
+        <item name="android:textColor">@color/on_surface_secondary</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+</resources>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary palette - Mint/Teal (fresh, food-related) -->
+    <color name="primary">#FF5CD6C0</color>
+    <color name="primary_dark">#FF3BB8A2</color>
+    <color name="primary_light">#FFA8E8DC</color>
+    <color name="on_primary">#FF1A1A2E</color>
+
+    <!-- Secondary palette - Warm coral/salmon -->
+    <color name="secondary">#FFFFB6C1</color>
+    <color name="secondary_dark">#FFE8939E</color>
+    <color name="secondary_light">#FFFFD4DB</color>
+    <color name="on_secondary">#FF1A1A2E</color>
+
+    <!-- Background & Surface -->
+    <color name="background">#FFF5F7FA</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="surface_variant">#FFF0F2F5</color>
+    <color name="on_background">#FF1A1A2E</color>
+    <color name="on_surface">#FF1A1A2E</color>
+    <color name="on_surface_secondary">#FF6B7280</color>
+
+    <!-- Dark theme colors -->
+    <color name="dark_background">#FF1A1A2E</color>
+    <color name="dark_surface">#FF2D2D44</color>
+    <color name="dark_surface_variant">#FF3A3A55</color>
+    <color name="dark_on_background">#FFF5F7FA</color>
+    <color name="dark_on_surface">#FFF5F7FA</color>
+    <color name="dark_on_surface_secondary">#FF9CA3AF</color>
+
+    <!-- Accent / Status colors -->
+    <color name="success">#FF4CAF50</color>
+    <color name="warning">#FFFFC107</color>
+    <color name="danger">#FFEF5350</color>
+    <color name="info">#FF42A5F5</color>
+
+    <!-- Category colors (food categories) -->
+    <color name="category_lacteos">#FFDBEAFE</color>
+    <color name="category_carnes">#FFFECACA</color>
+    <color name="category_frutas">#FFFED7AA</color>
+    <color name="category_verduras">#FFBBF7D0</color>
+    <color name="category_cereales">#FFFDE68A</color>
+    <color name="category_bebidas">#FFBAE6FD</color>
+    <color name="category_otros">#FFE5E7EB</color>
+
+    <!-- Category text colors -->
+    <color name="category_lacteos_text">#FF1E40AF</color>
+    <color name="category_carnes_text">#FF991B1B</color>
+    <color name="category_frutas_text">#FF92400E</color>
+    <color name="category_verduras_text">#FF166534</color>
+    <color name="category_cereales_text">#FF854D0E</color>
+    <color name="category_bebidas_text">#FF075985</color>
+    <color name="category_otros_text">#FF374151</color>
+
+    <!-- Input / Card -->
+    <color name="input_background">#FFF0F2F5</color>
+    <color name="input_stroke">#FFD1D5DB</color>
+    <color name="card_shadow">#1A000000</color>
+    <color name="divider">#FFE5E7EB</color>
+
+    <!-- Chip colors -->
+    <color name="chip_unselected_bg">#FFF0F2F5</color>
+    <color name="chip_unselected_text">#FF6B7280</color>
+    <color name="chip_selected_bg">#FF5CD6C0</color>
+    <color name="chip_selected_text">#FF1A1A2E</color>
+</resources>

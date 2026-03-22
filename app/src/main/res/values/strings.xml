@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App name -->
+    <string name="app_name">SmartFridge</string>
+
+    <!-- Auth -->
+    <string name="login_title">Bienvenido 👋</string>
+    <string name="login_subtitle">Inicia sesión para gestionar tu nevera</string>
+    <string name="email_hint">Correo electrónico</string>
+    <string name="password_hint">Contraseña</string>
+    <string name="confirm_password_hint">Confirmar contraseña</string>
+    <string name="login_button">Iniciar Sesión</string>
+    <string name="register_button">Crear Cuenta</string>
+    <string name="forgot_password_link">¿Olvidaste tu contraseña?</string>
+    <string name="no_account">¿No tienes cuenta?</string>
+    <string name="has_account">¿Ya tienes cuenta?</string>
+    <string name="register_title">Crear Cuenta</string>
+    <string name="register_subtitle">Registra tus datos para empezar</string>
+    <string name="forgot_password_title">Recuperar Contraseña</string>
+    <string name="forgot_password_subtitle">Introduce tu email y te enviaremos un enlace</string>
+    <string name="send_recovery_button">Enviar Enlace</string>
+    <string name="back_to_login">Volver al inicio de sesión</string>
+
+    <!-- Navigation -->
+    <string name="nav_inventory">Inventario</string>
+    <string name="nav_recipes">Recetas</string>
+    <string name="nav_favorites">Favoritos</string>
+    <string name="nav_profile">Perfil</string>
+
+    <!-- Inventory -->
+    <string name="inventory_title">Mi Inventario</string>
+    <string name="search_hint">Buscar alimentos…</string>
+    <string name="add_food">Añadir Alimento</string>
+    <string name="edit_food">Editar Alimento</string>
+    <string name="food_name_hint">Nombre del alimento</string>
+    <string name="food_quantity_hint">Cantidad</string>
+    <string name="food_unit_hint">Unidad (g, ml, uds.)</string>
+    <string name="food_category_hint">Categoría</string>
+    <string name="food_expiry_hint">Fecha de caducidad</string>
+    <string name="save_button">Guardar</string>
+    <string name="delete_button">Eliminar</string>
+    <string name="cancel_button">Cancelar</string>
+    <string name="confirm_delete_title">¿Eliminar alimento?</string>
+    <string name="confirm_delete_message">Esta acción no se puede deshacer.</string>
+
+    <!-- Categories -->
+    <string name="category_all">Todos</string>
+    <string name="category_lacteos">Lácteos</string>
+    <string name="category_carnes">Carnes</string>
+    <string name="category_frutas">Frutas</string>
+    <string name="category_verduras">Verduras</string>
+    <string name="category_cereales">Cereales</string>
+    <string name="category_bebidas">Bebidas</string>
+    <string name="category_otros">Otros</string>
+
+    <!-- Recipes -->
+    <string name="recipes_title">Generar Recetas</string>
+    <string name="generate_button">Generar con IA ✨</string>
+    <string name="recipe_detail_title">Detalle de Receta</string>
+    <string name="ingredients_label">Ingredientes</string>
+    <string name="steps_label">Pasos</string>
+    <string name="nutrition_label">Información Nutricional</string>
+    <string name="calories_label">Calorías</string>
+    <string name="protein_label">Proteínas</string>
+    <string name="carbs_label">Carbohidratos</string>
+    <string name="fat_label">Grasas</string>
+    <string name="estimated_time_label">Tiempo estimado</string>
+    <string name="minutes_suffix">min</string>
+
+    <!-- Diet filters -->
+    <string name="filter_diet_label">Tipo de dieta</string>
+    <string name="filter_time_label">Tiempo máximo</string>
+    <string name="diet_omnivora">Omnívora</string>
+    <string name="diet_vegetariana">Vegetariana</string>
+    <string name="diet_vegana">Vegana</string>
+    <string name="diet_sin_gluten">Sin Gluten</string>
+    <string name="diet_baja_calorias">Baja en Calorías</string>
+
+    <!-- Favorites -->
+    <string name="favorites_title">Mis Favoritos</string>
+    <string name="add_to_favorites">Guardar en Favoritos</string>
+    <string name="remove_from_favorites">Quitar de Favoritos</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Mi Perfil</string>
+    <string name="logout_button">Cerrar Sesión</string>
+    <string name="settings_label">Ajustes</string>
+    <string name="about_label">Acerca de</string>
+
+    <!-- States -->
+    <string name="loading">Cargando…</string>
+    <string name="error_generic">Ha ocurrido un error. Inténtalo de nuevo.</string>
+    <string name="error_network">Sin conexión a internet.</string>
+    <string name="empty_inventory">Tu inventario está vacío.\nAñade alimentos para empezar.</string>
+    <string name="empty_favorites">No tienes recetas favoritas aún.</string>
+    <string name="empty_recipes">Genera recetas basadas en tus ingredientes.</string>
+    <string name="generating_recipes">La IA está creando tus recetas…</string>
+
+    <!-- TTS -->
+    <string name="tts_play">Leer en voz alta</string>
+    <string name="tts_stop">Detener lectura</string>
+
+    <!-- Expiration alerts -->
+    <string name="expiring_soon_title">⚠️ Próximos a caducar</string>
+    <string name="expiring_today">Caduca hoy</string>
+    <string name="expiring_days">Caduca en %d días</string>
+
+    <!-- Recipe cook -->
+    <string name="cook_recipe">¡Voy a cocinar!</string>
+    <string name="stock_deducted">Ingredientes descontados del inventario</string>
+
+    <!-- Units -->
+    <string name="unit_grams">g</string>
+    <string name="unit_ml">ml</string>
+    <string name="unit_units">uds.</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_liters">L</string>
+</resources>
