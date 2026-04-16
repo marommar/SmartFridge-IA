@@ -8,7 +8,7 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 data class RecetaFavoritaDto(
-    val id: String = "",
+    val id: Long = 0,
     @SerialName("user_id") val userId: String = "",
     val titulo: String = "",
     val instrucciones: String = "",

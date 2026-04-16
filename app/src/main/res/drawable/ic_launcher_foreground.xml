@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Fridge body -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#4ECDC4"
+        android:strokeWidth="3"
+        android:pathData="M38,28 C38,26 40,24 42,24 L66,24 C68,24 70,26 70,28 L70,82 C70,84 68,86 66,86 L42,86 C40,86 38,84 38,82 Z" />
+
+    <!-- Fridge divider -->
+    <path
+        android:strokeColor="#4ECDC4"
+        android:strokeWidth="2"
+        android:pathData="M38,52 L70,52" />
+
+    <!-- Fridge handle top -->
+    <path
+        android:strokeColor="#4ECDC4"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M64,38 L64,46" />
+
+    <!-- Fridge handle bottom -->
+    <path
+        android:strokeColor="#4ECDC4"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M64,60 L64,68" />
+
+    <!-- Snowflake / cold indicator -->
+    <path
+        android:fillColor="#4ECDC4"
+        android:pathData="M50,36 L50,46 M45,38 L50,41 L55,38 M45,44 L50,41 L55,44" />
+
+</vector>

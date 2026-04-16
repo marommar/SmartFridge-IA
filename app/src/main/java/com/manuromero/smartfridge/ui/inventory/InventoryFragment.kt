@@ -46,7 +46,7 @@ class InventoryFragment : Fragment() {
     private fun setupRecyclerView() {
         adapter = AlimentoAdapter { alimento ->
             // Navegar a editar, pasando el ID como argumento
-            val bundle = Bundle().apply { putString("alimentoId", alimento.id) }
+            val bundle = Bundle().apply { putString("alimentoId", alimento.id.toString()) }
             findNavController().navigate(R.id.action_inventory_to_addEditFood, bundle)
         }
         binding.foodRecyclerView.layoutManager = LinearLayoutManager(requireContext())
@@ -88,6 +88,9 @@ class InventoryFragment : Fragment() {
     private fun setupFab() {
         binding.addFoodFab.setOnClickListener {
             findNavController().navigate(R.id.action_inventory_to_addEditFood)
+        }
+        binding.scannerFab.setOnClickListener {
+            findNavController().navigate(R.id.action_inventory_to_scanner)
         }
     }
 

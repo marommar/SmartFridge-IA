@@ -90,7 +90,9 @@ class RecipeGeneratorFragment : Fragment() {
 
     private fun setupGenerateButton() {
         binding.generateButton.setOnClickListener {
-            val ingredientes = inventoryViewModel.alimentos.value?.map { it.nombre } ?: emptyList()
+            val ingredientes = inventoryViewModel.alimentos.value
+                ?.filter { !it.isExpired() }
+                ?.map { "${it.nombre} (usa esta unidad obligatoriamente: ${it.unidad})" } ?: emptyList()
             recipeViewModel.generateRecipes(ingredientes, selectedDiet, selectedTime)
         }
     }
@@ -100,13 +102,36 @@ class RecipeGeneratorFragment : Fragment() {
             adapter.submitList(recipes)
             binding.recipesRecyclerView.visibility = if (recipes.isNotEmpty()) View.VISIBLE else View.GONE
             binding.emptyState.visibility = if (recipes.isEmpty() && recipeViewModel.isGenerating.value != true) View.VISIBLE else View.GONE
+            
+            binding.generateButton.text = if (recipes.isNotEmpty()) {
+                getString(R.string.generate_more_button)
+            } else {
+                getString(R.string.generate_button)
+            }
         }
 
         recipeViewModel.isGenerating.observe(viewLifecycleOwner) { isGenerating ->
             binding.loadingState.visibility = if (isGenerating) View.VISIBLE else View.GONE
             binding.generateButton.isEnabled = !isGenerating
-            binding.recipesRecyclerView.visibility = if (isGenerating) View.GONE else View.VISIBLE
-            if (isGenerating) binding.emptyState.visibility = View.GONE
+            
+            if (isGenerating) {
+                binding.recipesRecyclerView.visibility = View.GONE
+                binding.emptyState.visibility = View.GONE
+                binding.errorText.visibility = View.GONE
+            } else {
+                binding.recipesRecyclerView.visibility = if (recipeViewModel.generatedRecipes.value?.isNotEmpty() == true) View.VISIBLE else View.GONE
+            }
+        }
+
+        recipeViewModel.error.observe(viewLifecycleOwner) { errorMessage ->
+            if (errorMessage != null) {
+                binding.errorText.visibility = View.VISIBLE
+                binding.errorText.text = errorMessage
+                binding.emptyState.visibility = View.GONE
+                binding.recipesRecyclerView.visibility = View.GONE
+            } else {
+                binding.errorText.visibility = View.GONE
+            }
         }
     }
 

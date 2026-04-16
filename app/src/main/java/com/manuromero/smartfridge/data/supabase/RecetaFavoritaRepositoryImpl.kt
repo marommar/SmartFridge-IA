@@ -24,7 +24,7 @@ class RecetaFavoritaRepositoryImpl : RecetaFavoritaRepository {
             .map { it.toDomain() }
     }
 
-    override suspend fun getById(id: String): Result<RecetaFavorita> = runCatching {
+    override suspend fun getById(id: Long): Result<RecetaFavorita> = runCatching {
         client.from(tableName)
             .select {
                 filter { eq("id", id) }
@@ -43,7 +43,7 @@ class RecetaFavoritaRepositoryImpl : RecetaFavoritaRepository {
             .toDomain()
     }
 
-    override suspend fun delete(id: String): Result<Unit> = runCatching {
+    override suspend fun delete(id: Long): Result<Unit> = runCatching {
         client.from(tableName)
             .delete {
                 filter { eq("id", id) }

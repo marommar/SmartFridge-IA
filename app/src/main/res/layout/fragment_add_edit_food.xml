@@ -1,174 +1,207 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     android:background="@color/background">
 
+    <!-- Sticky Header -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="@dimen/spacing_md">
+        android:padding="@dimen/spacing_md"
+        android:elevation="4dp"
+        android:background="@color/background">
+
+        <ImageButton
+            android:id="@+id/backButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_arrow_back"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back_to_login"
+            android:scaleType="centerInside"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="@+id/titleText" />
 
         <TextView
             android:id="@+id/titleText"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="@string/add_food"
             style="@style/TextAppearance.SmartFridge.Headline"
+            android:layout_marginStart="@dimen/spacing_sm"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
-
-        <!-- Name -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/nameInputLayout"
-            style="@style/Widget.SmartFridge.TextInputLayout"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:hint="@string/food_name_hint"
-            app:layout_constraintTop_toBottomOf="@id/titleText"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="@dimen/spacing_lg">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/nameInput"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/input_height"
-                android:inputType="textCapWords"
-                android:textSize="@dimen/text_md" />
-
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Quantity + Unit row -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/quantityInputLayout"
-            style="@style/Widget.SmartFridge.TextInputLayout"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:hint="@string/food_quantity_hint"
-            app:layout_constraintTop_toBottomOf="@id/nameInputLayout"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/unitInputLayout"
-            android:layout_marginTop="@dimen/spacing_md"
-            android:layout_marginEnd="@dimen/spacing_sm">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/quantityInput"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/input_height"
-                android:inputType="numberDecimal"
-                android:textSize="@dimen/text_md" />
-
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/unitInputLayout"
-            style="@style/Widget.SmartFridge.TextInputLayout"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:hint="@string/food_unit_hint"
-            app:layout_constraintTop_toTopOf="@id/quantityInputLayout"
-            app:layout_constraintStart_toEndOf="@id/quantityInputLayout"
-            app:layout_constraintEnd_toEndOf="parent">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/unitInput"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/input_height"
-                android:inputType="text"
-                android:textSize="@dimen/text_md" />
-
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Category chips -->
-        <TextView
-            android:id="@+id/categoryLabel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/food_category_hint"
-            style="@style/TextAppearance.SmartFridge.Body"
-            android:fontFamily="sans-serif-medium"
-            app:layout_constraintTop_toBottomOf="@id/quantityInputLayout"
-            app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginTop="@dimen/spacing_lg" />
-
-        <com.google.android.material.chip.ChipGroup
-            android:id="@+id/categoryChipGroup"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            app:singleSelection="true"
-            app:chipSpacingHorizontal="@dimen/spacing_sm"
-            app:chipSpacingVertical="@dimen/spacing_xs"
-            app:layout_constraintTop_toBottomOf="@id/categoryLabel"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="@dimen/spacing_sm" />
-
-        <!-- Expiry date -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/expiryInputLayout"
-            style="@style/Widget.SmartFridge.TextInputLayout"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:hint="@string/food_expiry_hint"
-            app:startIconDrawable="@android:drawable/ic_menu_my_calendar"
-            app:layout_constraintTop_toBottomOf="@id/categoryChipGroup"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="@dimen/spacing_lg">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/expiryInput"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/input_height"
-                android:focusable="false"
-                android:clickable="true"
-                android:textSize="@dimen/text_md" />
-
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Save button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/saveButton"
-            style="@style/Widget.SmartFridge.Button.Primary"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/button_height"
-            android:text="@string/save_button"
-            app:layout_constraintTop_toBottomOf="@id/expiryInputLayout"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="@dimen/spacing_xl" />
-
-        <!-- Delete button (only visible in edit mode) -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/deleteButton"
-            style="@style/Widget.SmartFridge.Button.Secondary"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/button_height"
-            android:text="@string/delete_button"
-            android:textColor="@color/danger"
-            app:strokeColor="@color/danger"
-            android:visibility="gone"
-            app:layout_constraintTop_toBottomOf="@id/saveButton"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="@dimen/spacing_md" />
-
-        <!-- Loading -->
-        <com.google.android.material.progressindicator.CircularProgressIndicator
-            android:id="@+id/loadingIndicator"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:visibility="gone"
-            android:indeterminate="true"
-            app:indicatorColor="@color/primary"
-            app:layout_constraintTop_toBottomOf="@id/deleteButton"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="@dimen/spacing_md" />
+            app:layout_constraintStart_toEndOf="@id/backButton"
+            app:layout_constraintEnd_toEndOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-</ScrollView>
+    <!-- Scrollable Content -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/spacing_md">
+
+            <!-- Name -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/nameInputLayout"
+                style="@style/Widget.SmartFridge.TextInputLayout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:hint="@string/food_name_hint"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/nameInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:inputType="textCapWords"
+                    android:textSize="@dimen/text_md" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Quantity + Unit row -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/quantityInputLayout"
+                style="@style/Widget.SmartFridge.TextInputLayout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:hint="@string/food_quantity_hint"
+                app:layout_constraintTop_toBottomOf="@id/nameInputLayout"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/unitInputLayout"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:layout_marginEnd="@dimen/spacing_sm">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/quantityInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:inputType="numberDecimal"
+                    android:textSize="@dimen/text_md" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/unitInputLayout"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:hint="@string/food_unit_hint"
+                app:layout_constraintTop_toTopOf="@id/quantityInputLayout"
+                app:layout_constraintStart_toEndOf="@id/quantityInputLayout"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <AutoCompleteTextView
+                    android:id="@+id/unitInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:inputType="none"
+                    android:textSize="@dimen/text_md" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Category chips -->
+            <TextView
+                android:id="@+id/categoryLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/food_category_hint"
+                style="@style/TextAppearance.SmartFridge.Body"
+                android:fontFamily="sans-serif-medium"
+                app:layout_constraintTop_toBottomOf="@id/quantityInputLayout"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/spacing_lg" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/categoryChipGroup"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:singleSelection="true"
+                app:chipSpacingHorizontal="@dimen/spacing_sm"
+                app:chipSpacingVertical="@dimen/spacing_xs"
+                app:layout_constraintTop_toBottomOf="@id/categoryLabel"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="@dimen/spacing_sm" />
+
+            <!-- Expiry date -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/expiryInputLayout"
+                style="@style/Widget.SmartFridge.TextInputLayout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:hint="@string/food_expiry_hint"
+                app:startIconDrawable="@android:drawable/ic_menu_my_calendar"
+                app:layout_constraintTop_toBottomOf="@id/categoryChipGroup"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="@dimen/spacing_lg">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/expiryInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:focusable="false"
+                    android:clickable="true"
+                    android:textSize="@dimen/text_md" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Save button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/saveButton"
+                style="@style/Widget.SmartFridge.Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/button_height"
+                android:text="@string/save_button"
+                app:layout_constraintTop_toBottomOf="@id/expiryInputLayout"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="@dimen/spacing_xl" />
+
+            <!-- Delete button (only visible in edit mode) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/deleteButton"
+                style="@style/Widget.SmartFridge.Button.Secondary"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/button_height"
+                android:text="@string/delete_button"
+                android:textColor="@color/danger"
+                app:strokeColor="@color/danger"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/saveButton"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="@dimen/spacing_md" />
+
+            <!-- Loading -->
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/loadingIndicator"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:indeterminate="true"
+                app:indicatorColor="@color/primary"
+                app:layout_constraintTop_toBottomOf="@id/deleteButton"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="@dimen/spacing_md" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
+
+</LinearLayout>

@@ -28,6 +28,26 @@ class AuthViewModel : ViewModel() {
 
     private val supabaseClient = SupabaseClientProvider.getClient()
 
+    init {
+        // Observar el estado de la sesión para el autologin (restauración desde storage)
+        viewModelScope.launch {
+            supabaseClient.auth.sessionStatus.collect { status ->
+                when (status) {
+                    is io.github.jan.supabase.auth.status.SessionStatus.Authenticated -> {
+                        _authState.postValue(AuthState.Success)
+                    }
+                    is io.github.jan.supabase.auth.status.SessionStatus.NotAuthenticated -> {
+                        _authState.postValue(AuthState.Idle)
+                    }
+                    else -> {
+                        // Estados iniciales como LoadingFromStorage o NetworkRecovery
+                        _authState.postValue(AuthState.Loading)
+                    }
+                }
+            }
+        }
+    }
+
     fun login(email: String, password: String) {
         if (!validateInput(email, password)) return
 

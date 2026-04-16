@@ -147,6 +147,21 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Scanner FAB -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/scannerFab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_camera"
+        android:contentDescription="@string/scanner_button_desc"
+        app:backgroundTint="@color/secondary"
+        app:tint="@color/on_secondary"
+        app:fabSize="mini"
+        app:layout_constraintBottom_toTopOf="@id/addFoodFab"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="@dimen/spacing_md"
+        android:layout_marginBottom="@dimen/spacing_sm" />
+
     <!-- FAB add food -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/addFoodFab"

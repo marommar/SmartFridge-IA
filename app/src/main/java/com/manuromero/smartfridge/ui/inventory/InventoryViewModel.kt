@@ -98,7 +98,7 @@ class InventoryViewModel : ViewModel() {
         }
     }
 
-    fun deleteAlimento(id: String, userId: String) {
+    fun deleteAlimento(id: Long, userId: String) {
         _isLoading.value = true
         viewModelScope.launch {
             repository.delete(id)
@@ -145,5 +145,47 @@ class InventoryViewModel : ViewModel() {
         }
 
         _filteredAlimentos.postValue(filtered)
+    }
+
+    fun deductIngredientsFromRecipe(recipeIngredients: List<String>, userId: String) {
+        val currentList = _alimentos.value ?: return
+        
+        // Find which inventory items are mentioned in the recipe ingredients
+        // Creamos un mapa de { Alimento -> amountToDeduct }
+        val itemsToModify = mutableMapOf<Alimento, Float>()
+
+        for (inventoryItem in currentList) {
+            // Find the recipe line that mentions this inventory item
+            val matchingLine = recipeIngredients.firstOrNull { recipeLine -> 
+                recipeLine.contains(inventoryItem.nombre, ignoreCase = true) 
+            }
+            
+            if (matchingLine != null) {
+                // Extract first number found in the matching string (e.g. "3 huevos" -> 3)
+                val regex = Regex("(\\d+(?:[.,]\\d+)?)")
+                val match = regex.find(matchingLine)
+                val amountStr = match?.value?.replace(",", ".")
+                val amountToDeduct = amountStr?.toFloatOrNull() ?: 1f
+                
+                itemsToModify[inventoryItem] = amountToDeduct
+            }
+        }
+
+        if (itemsToModify.isEmpty()) return
+        
+        _isLoading.value = true
+        viewModelScope.launch {
+            itemsToModify.forEach { (item, deductAmount) ->
+                // If the user's inventory has more than or equal to the amount to deduct
+                if (item.cantidad > deductAmount) {
+                    repository.update(item.copy(cantidad = item.cantidad - deductAmount))
+                } else {
+                    // Si se usó todo el alimento o más de lo que quedaba, lo borramos (consumido)
+                    repository.delete(item.id)
+                }
+            }
+            // Reload the inventory to reflect changes
+            loadAlimentos(userId)
+        }
     }
 }

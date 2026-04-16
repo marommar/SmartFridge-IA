@@ -28,7 +28,7 @@ class AlimentoRepositoryImpl : AlimentoRepository {
             .map { it.toDomain() }
     }
 
-    override suspend fun getById(id: String): Result<Alimento> = runCatching {
+    override suspend fun getById(id: Long): Result<Alimento> = runCatching {
         client.from(tableName)
             .select {
                 filter { eq("id", id) }
@@ -58,7 +58,7 @@ class AlimentoRepositoryImpl : AlimentoRepository {
             .toDomain()
     }
 
-    override suspend fun delete(id: String): Result<Unit> = runCatching {
+    override suspend fun delete(id: Long): Result<Unit> = runCatching {
         client.from(tableName)
             .delete {
                 filter { eq("id", id) }

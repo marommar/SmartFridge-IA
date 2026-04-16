@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Background & Surface -->
+    <color name="background">#FF1A1A2E</color>
+    <color name="surface">#FF2D2D44</color>
+    <color name="surface_variant">#FF3A3A55</color>
+    
+    <!-- Text -->
+    <color name="on_background">#FFF5F7FA</color>
+    <color name="on_surface">#FFF5F7FA</color>
+    <color name="on_surface_secondary">#FF9CA3AF</color>
+    
+    <!-- Input / Card -->
+    <color name="input_background">#FF3A3A55</color>
+    <color name="input_stroke">#FF4B4B6F</color>
+    <color name="divider">#FF4B4B6F</color>
+
+    <!-- Chip colors -->
+    <color name="chip_unselected_bg">#FF3A3A55</color>
+    <color name="chip_unselected_text">#FF9CA3AF</color>
+    <color name="chip_selected_bg">#FF5CD6C0</color>
+    <color name="chip_selected_text">#FF1A1A2E</color>
+    
+    <!-- Adjust primary slightly for better contrast in dark mode -->
+    <color name="primary">#FF6EEFD6</color>
+    
+    <!-- Category colors (Dark mode variants, darker background) -->
+    <color name="category_lacteos">#FF1E3A8A</color>
+    <color name="category_carnes">#FF7F1D1D</color>
+    <color name="category_frutas">#FF78350F</color>
+    <color name="category_verduras">#FF14532D</color>
+    <color name="category_cereales">#FF713F12</color>
+    <color name="category_bebidas">#FF0C4A6E</color>
+    <color name="category_otros">#FF374151</color>
+
+    <!-- Category text colors (lighter for contrast) -->
+    <color name="category_lacteos_text">#FFDBEAFE</color>
+    <color name="category_carnes_text">#FFFECACA</color>
+    <color name="category_frutas_text">#FFFED7AA</color>
+    <color name="category_verduras_text">#FFBBF7D0</color>
+    <color name="category_cereales_text">#FFFDE68A</color>
+    <color name="category_bebidas_text">#FFBAE6FD</color>
+    <color name="category_otros_text">#FFE5E7EB</color>
+</resources>

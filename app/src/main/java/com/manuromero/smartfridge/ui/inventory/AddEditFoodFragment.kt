@@ -29,7 +29,7 @@ class AddEditFoodFragment : Fragment() {
     private val authViewModel: AuthViewModel by activityViewModels()
 
     private var selectedCategory: CategoriaAlimento = CategoriaAlimento.OTROS
-    private var editingAlimentoId: String? = null
+    private var editingAlimentoId: Long? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentAddEditFoodBinding.inflate(inflater, container, false)
@@ -39,10 +39,11 @@ class AddEditFoodFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        editingAlimentoId = arguments?.getString("alimentoId")?.takeIf { it.isNotEmpty() }
+        editingAlimentoId = arguments?.getString("alimentoId")?.toLongOrNull()
 
         setupCategoryChips()
         setupDatePicker()
+        setupUnitDropdown()
         setupButtons()
         observeViewModel()
 
@@ -84,7 +85,28 @@ class AddEditFoodFragment : Fragment() {
         }
     }
 
+    private fun setupUnitDropdown() {
+        val units = arrayOf(
+            getString(R.string.unit_units),
+            getString(R.string.unit_grams),
+            getString(R.string.unit_kg),
+            getString(R.string.unit_ml),
+            getString(R.string.unit_liters)
+        )
+        val adapter = android.widget.ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, units)
+        binding.unitInput.setAdapter(adapter)
+
+        // Select first by default if empty (only for new creations)
+        if (editingAlimentoId == null && binding.unitInput.text.isBlank()) {
+            binding.unitInput.setText(units[0], false)
+        }
+    }
+
     private fun setupButtons() {
+        binding.backButton.setOnClickListener {
+            findNavController().popBackStack()
+        }
+
         binding.saveButton.setOnClickListener { saveFood() }
 
         binding.deleteButton.setOnClickListener {
@@ -120,7 +142,7 @@ class AddEditFoodFragment : Fragment() {
         val userId = authViewModel.getCurrentUserId() ?: return
 
         val alimento = Alimento(
-            id = editingAlimentoId ?: "",
+            id = editingAlimentoId ?: 0,
             userId = userId,
             nombre = nombre,
             cantidad = cantidad,

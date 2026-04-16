@@ -22,11 +22,8 @@ class LoginActivity : AppCompatActivity() {
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Si ya hay sesión activa, ir directamente a MainActivity
-        if (viewModel.isLoggedIn()) {
-            navigateToMain()
-            return
-        }
+        // La verificación de sesión ahora es asíncrona a través de AuthViewModel.
+        // viewModel.authState automáticamente emitirá Success si hay una sesión guardada.
 
         setupListeners()
         observeState()

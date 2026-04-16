@@ -37,9 +37,17 @@ class AlimentoAdapter(
             binding.foodName.text = alimento.nombre
             binding.quantityText.text = "${alimento.cantidad} ${alimento.unidad}"
 
+            val context = binding.root.context
+            
             // Fecha de caducidad
-            if (alimento.fechaCaducidad != null) {
-                binding.expiryText.text = "Caduca: ${alimento.fechaCaducidad}"
+            if (!alimento.fechaCaducidad.isNullOrEmpty()) {
+                if (alimento.isExpired()) {
+                    binding.expiryText.text = "Caducado: ${alimento.fechaCaducidad}"
+                    binding.expiryText.setTextColor(ContextCompat.getColor(context, R.color.danger))
+                } else {
+                    binding.expiryText.text = "Caduca: ${alimento.fechaCaducidad}"
+                    binding.expiryText.setTextColor(ContextCompat.getColor(context, R.color.on_surface_secondary))
+                }
             } else {
                 binding.expiryText.text = ""
             }
@@ -48,7 +56,6 @@ class AlimentoAdapter(
             val categoria = CategoriaAlimento.fromString(alimento.categoria)
             binding.categoryBadge.text = categoria.displayName
 
-            val context = binding.root.context
             val (bgColor, textColor) = getCategoryColors(categoria)
             binding.categoryBadge.setBackgroundColor(ContextCompat.getColor(context, bgColor))
             binding.categoryBadge.setTextColor(ContextCompat.getColor(context, textColor))

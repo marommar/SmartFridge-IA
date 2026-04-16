@@ -7,11 +7,14 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.navigation.fragment.findNavController
 import com.manuromero.smartfridge.R
 import com.manuromero.smartfridge.databinding.FragmentRecipeDetailBinding
 import com.manuromero.smartfridge.domain.model.Receta
 import com.manuromero.smartfridge.ui.auth.AuthViewModel
 import com.manuromero.smartfridge.utils.TextToSpeechHelper
+
+import com.manuromero.smartfridge.ui.inventory.InventoryViewModel
 
 /**
  * Fragment de detalle de receta.
@@ -24,6 +27,7 @@ class RecipeDetailFragment : Fragment() {
 
     private val recipeViewModel: RecipeViewModel by activityViewModels()
     private val authViewModel: AuthViewModel by activityViewModels()
+    private val inventoryViewModel: InventoryViewModel by activityViewModels()
     private var ttsHelper: TextToSpeechHelper? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -33,6 +37,10 @@ class RecipeDetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        binding.topAppBar.setNavigationOnClickListener {
+            findNavController().navigateUp()
+        }
 
         val recipeIndex = arguments?.getInt("recipeIndex", 0) ?: 0
         val receta = recipeViewModel.getRecipeAt(recipeIndex)
@@ -88,6 +96,9 @@ class RecipeDetailFragment : Fragment() {
 
         // Cocinar (descuento de stock)
         binding.cookButton.setOnClickListener {
+            val userId = authViewModel.getCurrentUserId() ?: return@setOnClickListener
+            inventoryViewModel.deductIngredientsFromRecipe(receta.ingredientes, userId)
+            binding.cookButton.isEnabled = false
             Toast.makeText(requireContext(), getString(R.string.stock_deducted), Toast.LENGTH_SHORT).show()
         }
     }

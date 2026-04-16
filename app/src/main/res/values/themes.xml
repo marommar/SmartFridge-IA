@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Base application theme -->
-    <style name="Theme.SmartFridge" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Theme.SmartFridge" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorPrimaryDark">@color/primary_dark</item>
         <item name="colorAccent">@color/primary</item>
@@ -89,37 +89,37 @@
     </style>
 
     <!-- Text styles -->
-    <style name="TextAppearance.SmartFridge.Display">
+    <style name="TextAppearance.SmartFridge.Display" parent="TextAppearance.Material3.DisplaySmall">
         <item name="android:textSize">@dimen/text_display</item>
         <item name="android:textColor">@color/on_background</item>
         <item name="android:fontFamily">sans-serif-black</item>
     </style>
 
-    <style name="TextAppearance.SmartFridge.Headline">
+    <style name="TextAppearance.SmartFridge.Headline" parent="TextAppearance.Material3.HeadlineSmall">
         <item name="android:textSize">@dimen/text_xxl</item>
         <item name="android:textColor">@color/on_background</item>
         <item name="android:fontFamily">sans-serif-bold</item>
     </style>
 
-    <style name="TextAppearance.SmartFridge.Title">
+    <style name="TextAppearance.SmartFridge.Title" parent="TextAppearance.Material3.TitleMedium">
         <item name="android:textSize">@dimen/text_xl</item>
         <item name="android:textColor">@color/on_background</item>
         <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
-    <style name="TextAppearance.SmartFridge.Body">
+    <style name="TextAppearance.SmartFridge.Body" parent="TextAppearance.Material3.BodyMedium">
         <item name="android:textSize">@dimen/text_md</item>
         <item name="android:textColor">@color/on_surface</item>
         <item name="android:fontFamily">sans-serif</item>
     </style>
 
-    <style name="TextAppearance.SmartFridge.Caption">
+    <style name="TextAppearance.SmartFridge.Caption" parent="TextAppearance.Material3.BodySmall">
         <item name="android:textSize">@dimen/text_sm</item>
         <item name="android:textColor">@color/on_surface_secondary</item>
         <item name="android:fontFamily">sans-serif</item>
     </style>
 
-    <style name="TextAppearance.SmartFridge.Small">
+    <style name="TextAppearance.SmartFridge.Small" parent="TextAppearance.Material3.LabelSmall">
         <item name="android:textSize">@dimen/text_xs</item>
         <item name="android:textColor">@color/on_surface_secondary</item>
         <item name="android:fontFamily">sans-serif</item>

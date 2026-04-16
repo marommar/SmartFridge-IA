@@ -56,6 +56,7 @@
     <!-- Recipes -->
     <string name="recipes_title">Generar Recetas</string>
     <string name="generate_button">Generar con IA ✨</string>
+    <string name="generate_more_button">Generar más recetas ✨</string>
     <string name="recipe_detail_title">Detalle de Receta</string>
     <string name="ingredients_label">Ingredientes</string>
     <string name="steps_label">Pasos</string>
@@ -115,4 +116,20 @@
     <string name="unit_units">uds.</string>
     <string name="unit_kg">kg</string>
     <string name="unit_liters">L</string>
+
+    <!-- Scanner -->
+    <string name="scanner_title">Escanear Alimentos</string>
+    <string name="scanner_subtitle">Haz una foto a tu nevera o ticket de compra y la IA detectará los alimentos</string>
+    <string name="scanner_camera">📷 Cámara</string>
+    <string name="scanner_gallery">🖼️ Galería</string>
+    <string name="scanner_analyze">Analizar con IA ✨</string>
+    <string name="scanner_analyzing">La IA está analizando tu imagen…</string>
+    <string name="scanner_results_title">Alimentos detectados</string>
+    <string name="scanner_results_count">Alimentos detectados (%d)</string>
+    <string name="scanner_add_selected">Añadir seleccionados</string>
+    <string name="scanner_none_selected">Selecciona al menos un alimento</string>
+    <string name="scanner_added_count">%d alimentos añadidos al inventario</string>
+    <string name="scanner_camera_denied">Permiso de cámara denegado. Puedes usar la galería en su lugar.</string>
+    <string name="scanner_preview_desc">Vista previa de la imagen</string>
+    <string name="scanner_button_desc">Escanear alimentos con cámara</string>
 </resources>

@@ -99,7 +99,7 @@ class RecipeViewModel : ViewModel() {
         }
     }
 
-    fun removeFavorite(id: String, userId: String) {
+    fun removeFavorite(id: Long, userId: String) {
         viewModelScope.launch {
             favoritosRepo.delete(id)
                 .onSuccess { loadFavorites(userId) }

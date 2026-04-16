@@ -9,7 +9,7 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 data class AlimentoDto(
-    val id: String = "",
+    val id: Long = 0,
     @SerialName("user_id") val userId: String = "",
     val nombre: String = "",
     val cantidad: Float = 0f,

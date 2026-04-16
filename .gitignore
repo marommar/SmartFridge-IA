@@ -1,10 +1,43 @@
+# Built artifacts
+bin/
+gen/
+out/
+build/
+.gradle/
+
+# IDE files
+.idea/
 *.iml
-.gradle
-/local.properties
-/.idea
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+*.iws
+*.ipr
+atlassian-ide-plugin.xml
+.navigation/
+
+# Android Studio
+/captures/
+*.apk
+*.ap_
+*.dex
+*.class
+.externalNativeBuild/
+.cxx/
+
+# Gradle
+.gradle/
+gradlew
+gradlew.bat
 local.properties
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Project specific
+/app/build/
+.vscode/
+
+# Ignore sensitive info
+local.properties
+/local.properties
+secrets.xml
+google-services.json

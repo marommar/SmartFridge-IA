@@ -14,6 +14,9 @@
         <action
             android:id="@+id/action_inventory_to_addEditFood"
             app:destination="@id/addEditFoodFragment" />
+        <action
+            android:id="@+id/action_inventory_to_scanner"
+            app:destination="@id/foodScannerFragment" />
     </fragment>
 
     <fragment
@@ -66,5 +69,12 @@
         android:name="com.manuromero.smartfridge.ui.profile.ProfileFragment"
         android:label="@string/profile_title"
         tools:layout="@layout/fragment_profile" />
+
+    <!-- Food Scanner (AI Vision) -->
+    <fragment
+        android:id="@+id/foodScannerFragment"
+        android:name="com.manuromero.smartfridge.ui.inventory.FoodScannerFragment"
+        android:label="@string/scanner_title"
+        tools:layout="@layout/fragment_food_scanner" />
 
 </navigation>
